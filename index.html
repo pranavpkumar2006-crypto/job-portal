@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Intelli Hire | Digital Recruitment Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav-shell" aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="Intelli Hire home">
+          <span class="brand-mark">IH</span>
+          <span>INTELLI HIRE</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#jobs">Jobs</a>
+          <a href="#dashboards">Dashboards</a>
+          <a href="#features">Features</a>
+          <a href="#contact">Support</a>
+          <span class="session-chip" id="sessionChip">Guest</span>
+          <button class="btn btn-small btn-ghost" type="button" id="logoutBtn">Logout</button>
+          <button class="btn btn-small btn-ghost" type="button" data-open-auth="login">Login</button>
+          <button class="btn btn-small btn-primary" type="button" data-open-auth="register">Register</button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" class="hero section-band">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Digital Recruitment and Smart Career Management</p>
+            <h1>INTELLI HIRE</h1>
+            <p class="hero-lede">
+              A modern job portal that connects skilled candidates, employers, HR managers, and admins through
+              secure hiring workflows, smart tracking, and centralized career opportunities.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" type="button" data-open-auth="register">Create Account</button>
+              <a class="btn btn-secondary" href="#jobs">Explore Jobs</a>
+            </div>
+            <div class="hero-stats" aria-label="Platform highlights">
+              <span><strong id="statJobs">0</strong> Active Jobs</span>
+              <span><strong id="statCompanies">0</strong> Companies</span>
+              <span><strong id="statApplications">0</strong> Applications</span>
+            </div>
+          </div>
+          <div class="hero-panel" aria-label="Recruitment overview">
+            <div class="panel-top">
+              <span class="status-dot"></span>
+              <span>Live Recruitment Console</span>
+            </div>
+            <div class="metric-row">
+              <div><span>Shortlisted</span><strong id="heroShortlisted">0</strong></div>
+              <div><span>Interviews</span><strong id="heroInterviews">0</strong></div>
+              <div><span>Approvals</span><strong id="heroApprovals">0</strong></div>
+            </div>
+            <div class="pipeline">
+              <div><span>Applied</span><b style="width: 92%"></b></div>
+              <div><span>Screening</span><b style="width: 64%"></b></div>
+              <div><span>Interview</span><b style="width: 48%"></b></div>
+              <div><span>Selected</span><b style="width: 32%"></b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section">
+        <div class="section-heading">
+          <p class="eyebrow">About The Portal</p>
+          <h2>Built to reduce manual recruitment work</h2>
+          <p>
+            Intelli Hire centralizes job discovery, online applications, resume management, approvals,
+            interview scheduling, notifications, and role-wise monitoring in one professional system.
+          </p>
+        </div>
+        <div class="objective-grid">
+          <article>
+            <span class="icon">◎</span>
+            <h3>Career Access</h3>
+            <p>Job seekers can build profiles, upload resumes, search opportunities, and track every application.</p>
+          </article>
+          <article>
+            <span class="icon">▣</span>
+            <h3>Recruitment Control</h3>
+            <p>Employers and HR managers can post jobs, shortlist candidates, update statuses, and schedule interviews.</p>
+          </article>
+          <article>
+            <span class="icon">◆</span>
+            <h3>Admin Monitoring</h3>
+            <p>Admins can supervise users, approve jobs, monitor activity, and maintain secure platform data.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="jobs" class="section section-soft">
+        <div class="section-heading compact">
+          <p class="eyebrow">Job Listings</p>
+          <h2>Search jobs by category, location, and qualification</h2>
+        </div>
+        <div class="filter-bar">
+          <label>
+            <span>Search</span>
+            <input id="searchInput" type="search" placeholder="Role, company, or skill" />
+          </label>
+          <label>
+            <span>Category</span>
+            <select id="categoryFilter">
+              <option value="">All categories</option>
+            </select>
+          </label>
+          <label>
+            <span>Location</span>
+            <select id="locationFilter">
+              <option value="">All locations</option>
+            </select>
+          </label>
+          <label>
+            <span>Qualification</span>
+            <select id="qualificationFilter">
+              <option value="">All qualifications</option>
+            </select>
+          </label>
+        </div>
+        <div id="jobList" class="job-grid" aria-live="polite"></div>
+      </section>
+
+      <section id="dashboards" class="section">
+        <div class="section-heading compact">
+          <p class="eyebrow">Role Dashboards</p>
+          <h2>Secure workspace for every recruitment role</h2>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Dashboard views">
+          <button class="tab active" type="button" data-tab="seeker">Job Seeker</button>
+          <button class="tab" type="button" data-tab="employer">Employer</button>
+          <button class="tab" type="button" data-tab="admin">Admin</button>
+        </div>
+
+        <div class="dashboard active" id="seekerPanel">
+          <div class="dashboard-layout">
+            <aside class="profile-box">
+              <h3>Profile Management</h3>
+              <label>Name<input id="profileName" type="text" placeholder="Your name" /></label>
+              <label>Qualification<input id="profileQualification" type="text" placeholder="B.Tech, MBA, Diploma" /></label>
+              <label>Preferred Location<input id="profileLocation" type="text" placeholder="City or remote" /></label>
+              <label>Resume Upload<input id="resumeInput" type="file" accept=".pdf,.doc,.docx" /></label>
+              <button class="btn btn-primary" type="button" id="saveProfileBtn">Save Profile</button>
+              <button class="btn btn-secondary" type="button" id="downloadResumeBtn">Download Resume</button>
+            </aside>
+            <div>
+              <h3>Application Tracking</h3>
+              <div id="applicationList" class="list-stack"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard" id="employerPanel">
+          <div class="dashboard-layout">
+            <form id="jobForm" class="profile-box">
+              <h3>Post Job Vacancy</h3>
+              <label>Job Title<input id="jobTitle" required type="text" placeholder="Frontend Developer" /></label>
+              <label>Company<input id="jobCompany" required type="text" placeholder="Company name" /></label>
+              <label>Category<input id="jobCategory" required type="text" placeholder="IT, Finance, Healthcare" /></label>
+              <label>Location<input id="jobLocation" required type="text" placeholder="Bengaluru / Remote" /></label>
+              <label>Qualification<input id="jobQualification" required type="text" placeholder="Any Graduate" /></label>
+              <label>Description<textarea id="jobDescription" required rows="4" placeholder="Role summary"></textarea></label>
+              <button class="btn btn-primary" type="submit">Publish Job</button>
+            </form>
+            <div>
+              <h3>Recruitment Management</h3>
+              <div id="managerList" class="list-stack"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard" id="adminPanel">
+          <div class="admin-grid">
+            <div class="admin-stat"><span>Total Users</span><strong id="adminUsers">0</strong></div>
+            <div class="admin-stat"><span>Jobs</span><strong id="adminJobs">0</strong></div>
+            <div class="admin-stat"><span>Pending Reviews</span><strong id="adminPending">0</strong></div>
+          </div>
+          <div id="adminList" class="list-stack"></div>
+        </div>
+      </section>
+
+      <section id="features" class="section section-soft">
+        <div class="section-heading compact">
+          <p class="eyebrow">Project Report Format</p>
+          <h2>Professional feature table</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Step No.</th><th>Feature</th><th>Description</th></tr>
+            </thead>
+            <tbody id="featureTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="contact" class="section contact-section">
+        <div>
+          <p class="eyebrow">Contact And Support</p>
+          <h2>Need help with recruitment?</h2>
+          <p>Send a support request for login issues, job approvals, application updates, or employer onboarding.</p>
+        </div>
+        <form id="supportForm" class="support-form">
+          <label>Name<input id="supportName" required type="text" /></label>
+          <label>Email<input id="supportEmail" required type="email" /></label>
+          <label>Message<textarea id="supportMessage" required rows="4"></textarea></label>
+          <button class="btn btn-primary" type="submit">Send Request</button>
+        </form>
+      </section>
+    </main>
+
+    <aside class="notification-drawer" aria-live="polite">
+      <div class="notification-header">
+        <strong>Notifications</strong>
+        <button type="button" id="clearNotifications">Clear</button>
+      </div>
+      <div id="notifications"></div>
+    </aside>
+
+    <dialog id="authDialog" class="auth-dialog">
+      <form method="dialog" class="auth-card">
+        <button class="close-btn" type="submit" aria-label="Close">×</button>
+        <h2 id="authTitle">Login</h2>
+        <div class="auth-mode">
+          <button class="tab active" type="button" data-auth-mode="login">Login</button>
+          <button class="tab" type="button" data-auth-mode="register">Register</button>
+        </div>
+        <label>Role
+          <select id="authRole">
+            <option value="Job Seeker">Job Seeker</option>
+            <option value="Employer">Employer</option>
+            <option value="Admin">Admin</option>
+          </select>
+        </label>
+        <label>Name<input id="authName" type="text" placeholder="Full name" /></label>
+        <label>Email<input id="authEmail" type="email" placeholder="you@example.com" /></label>
+        <label>Password<input id="authPassword" type="password" placeholder="Minimum 6 characters" /></label>
+        <button class="btn btn-primary" id="authSubmit" type="button">Continue</button>
+        <p class="auth-note">Demo authentication is stored locally in your browser for this project prototype.</p>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
